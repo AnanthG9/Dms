@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Management System</title>
+</head>
+<body>
+
+    <h2>📂 Document Management System</h2>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>Uploaded Documents</h3>
+    <ul>
+        {% for file in files %}
+            <li>
+                {{ file }}
+                <a href="/download/{{ file }}">Download</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
